@@ -122,4 +122,31 @@ public class ProductService
 
     Console.WriteLine("Товар успешно обновлен!");
 }
+public void Add()
+{
+    Console.WriteLine("\n===== НОВЫЙ ТОВАР =====");
+
+    Console.Write("Введите название товара: ");
+    string name = Console.ReadLine() ?? "";
+
+    Console.Write("Введите цену: ");
+    decimal price = decimal.Parse(Console.ReadLine() ?? "");
+
+    if (string.IsNullOrWhiteSpace(name))
+        throw new Exception("Название не может быть пустым!");
+
+    if (price <= 0)
+        throw new Exception("Цена должна быть больше нуля!");
+
+    var product = new Product
+    {
+        Name = name,
+        Price = price
+    };
+
+    db.Products.Add(product);
+    db.SaveChanges();
+
+    Console.WriteLine("Товар успешно добавлен!");
+}
 }

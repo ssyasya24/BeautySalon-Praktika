@@ -17,7 +17,12 @@ public class AppDbContext : DbContext
     protected override void OnConfiguring(
         DbContextOptionsBuilder options)
     {
-        options.UseSqlite("Data Source=BeautySalon.db");
+        string path = Path.GetFullPath(Path.Combine(
+    AppContext.BaseDirectory,
+    "..", "..", "..", "..",
+    "BeautySalon", "BeautySalon.db"));
+
+options.UseSqlite($"Data Source={path}");
     }
 
     protected override void OnModelCreating(ModelBuilder model)
