@@ -84,7 +84,7 @@ BeautySalon — информационная система для автома�
 
 ### ER-диаграмма
 
-![ER-диаграмма](docs/screenshots/er_diagram.png)
+![ER-диаграмма](docs/screenshots/er_diagram_new.png)
 
 Для создания структуры базы данных, переноса исходных данных и изменения структуры используются миграции Entity Framework Core.
 
